@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lloyd's Japan Cheat Sheet 🇯🇵</title>
+<style>
+
+:root {
+  --bg: #FAFAFA; --surface: #FFFFFF; --text: #1A1A1A; --muted: #6B7280;
+  --accent: #DC2626; --accent2: #F472B6; --accent-bg: #FEF2F2;
+  --border: #E5E7EB; --card-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  --pink: #FBBF24; --sakura: #F9A8D4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F0F0F; --surface: #1A1A1A; --text: #F0F0F0; --muted: #9CA3AF;
+    --accent: #EF4444; --accent2: #F472B6; --accent-bg: #1F1215;
+    --border: #374151; --card-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+.header { background: linear-gradient(135deg, #DC2626 0%, #F472B6 100%); color:#fff; padding:24px 16px 16px; text-align:center; }
+.header h1 { font-size:1.5rem; margin-bottom:4px; }
+.header p { font-size:0.85rem; opacity:0.9; }
+nav { position:sticky; top:0; z-index:100; background:var(--surface); border-bottom:1px solid var(--border); overflow-x:auto; white-space:nowrap; -webkit-overflow-scrolling:touch; }
+nav::-webkit-scrollbar { display:none; }
+nav button { background:none; border:none; padding:12px 16px; font-size:0.85rem; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; font-weight:500; }
+nav button.active { color:var(--accent); border-bottom-color:var(--accent); }
+.section { display:none; max-width:640px; margin:0 auto; padding:16px; }
+.section.active { display:block; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; box-shadow:var(--card-shadow); }
+.card h3 { font-size:1rem; margin-bottom:8px; color:var(--accent); }
+.card h4 { font-size:0.9rem; margin:12px 0 6px; color:var(--text); }
+.phrase { display:flex; flex-direction:column; gap:2px; padding:10px 0; border-bottom:1px solid var(--border); }
+.phrase:last-child { border-bottom:none; }
+.phrase .jp { font-size:1.15rem; font-weight:600; }
+.phrase .romaji { font-size:0.85rem; color:var(--accent); font-style:italic; }
+.phrase .en { font-size:0.85rem; color:var(--muted); }
+.phrase .context { font-size:0.75rem; color:var(--muted); margin-top:2px; background:var(--accent-bg); padding:4px 8px; border-radius:6px; display:inline-block; }
+.badge { display:inline-block; font-size:0.7rem; padding:2px 8px; border-radius:99px; font-weight:600; }
+.badge-pink { background:#FDE8F0; color:#BE185D; }
+.badge-green { background:#D1FAE5; color:#065F46; }
+.badge-yellow { background:#FEF3C7; color:#92400E; }
+.badge-blue { background:#DBEAFE; color:#1E40AF; }
+@media (prefers-color-scheme: dark) {
+  .badge-pink { background:#4A1942; color:#F9A8D4; }
+  .badge-green { background:#064E3B; color:#6EE7B7; }
+  .badge-yellow { background:#78350F; color:#FCD34D; }
+  .badge-blue { background:#1E3A5F; color:#93C5FD; }
+}
+.tip-grid { display:grid; grid-template-columns:1fr; gap:12px; }
+@media(min-width:480px) { .tip-grid { grid-template-columns:1fr 1fr; } }
+.tip-item { padding:12px; border-radius:10px; background:var(--accent-bg); }
+.tip-item .icon { font-size:1.5rem; margin-bottom:6px; }
+.tip-item h4 { font-size:0.85rem; margin-bottom:4px; }
+.tip-item p { font-size:0.8rem; color:var(--muted); }
+.sakura-timeline { position:relative; padding-left:24px; }
+.sakura-timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--sakura),var(--accent)); }
+.sakura-day { position:relative; margin-bottom:16px; }
+.sakura-day::before { content:'🌸'; position:absolute; left:-22px; top:2px; font-size:0.8rem; }
+.sakura-day h4 { font-size:0.9rem; }
+.sakura-day p { font-size:0.8rem; color:var(--muted); }
+.hotel-spot { padding:8px 0; border-bottom:1px solid var(--border); }
+.hotel-spot:last-child { border-bottom:none; }
+.hotel-spot h4 { font-size:0.9rem; }
+.hotel-spot .type { font-size:0.75rem; color:var(--accent2); font-weight:600; text-transform:uppercase; }
+.hotel-spot p { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+.emergency-card { background: linear-gradient(135deg, #DC2626, #B91C1C); color:#fff; border-radius:12px; padding:16px; margin-bottom:12px; }
+.emergency-card h3 { color:#fff; font-size:1rem; margin-bottom:8px; }
+.emergency-card .num { font-size:2rem; font-weight:700; letter-spacing:2px; }
+.emergency-card p { font-size:0.85rem; opacity:0.9; }
+.address-card { background:var(--surface); border:2px solid var(--accent); border-radius:12px; padding:16px; margin-bottom:12px; }
+.address-card h4 { font-size:0.85rem; color:var(--accent); margin-bottom:4px; }
+.address-card .jp-address { font-size:1.1rem; font-weight:600; margin-bottom:4px; }
+.address-card .en-address { font-size:0.8rem; color:var(--muted); }
+.address-card .dates { font-size:0.75rem; color:var(--muted); margin-top:4px; }
+.search-box { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:var(--surface); color:var(--text); margin-bottom:12px; }
+.search-box:focus { outline:none; border-color:var(--accent); }
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Lloyd's Japan Cheat Sheet 🇯🇵</h1>
+  <p>Beltzner Family • Mar 28 – Apr 4, 2026</p>
+</div>
+
+<nav id="nav">
+  <button class="active" data-tab="phrases">🗣️ Phrases</button>
+  <button data-tab="sakura">🌸 Sakura</button>
+  <button data-tab="gems">📍 Local Gems</button>
+  <button data-tab="tips">💡 Tips</button>
+  <button data-tab="emergency">🚨 Emergency</button>
+</nav>
+
+<div class="section active" id="phrases">
+  <input type="text" class="search-box" placeholder="🔍 Search phrases..." oninput="filterPhrases(this.value)">
+
+  <div class="card">
+    <h3>🙏 Essentials</h3>
+    <div class="phrase" data-search="thank you thanks casual">
+      <span class="jp">ありがとう</span>
+      <span class="romaji">a-ri-GA-tō</span>
+      <span class="en">Thank you (casual)</span>
+      <span class="context">👫 Use with friends, shop staff, casual situations</span>
+    </div>
+    <div class="phrase" data-search="thank you very much polite formal">
+      <span class="jp">ありがとうございます</span>
+      <span class="romaji">a-ri-ga-tō go-zai-MAS</span>
+      <span class="en">Thank you (polite)</span>
+      <span class="context">🎩 Use at hotels, restaurants, temples — default for tourists</span>
+    </div>
+    <div class="phrase" data-search="excuse me sorry attention">
+      <span class="jp">すみません</span>
+      <span class="romaji">su-mi-ma-SEN</span>
+      <span class="en">Excuse me / I'm sorry</span>
+      <span class="context">🔑 THE most useful word in Japan. Use to get attention, apologize, squeeze past on train</span>
+    </div>
+    <div class="phrase" data-search="sorry apology">
+      <span class="jp">ごめんなさい</span>
+      <span class="romaji">go-men-na-SAI</span>
+      <span class="en">I'm sorry (apology)</span>
+      <span class="context">🙇 Deeper apology — bumped into someone, made a mistake</span>
+    </div>
+    <div class="phrase" data-search="hello good day">
+      <span class="jp">こんにちは</span>
+      <span class="romaji">kon-ni-chi-WA</span>
+      <span class="en">Hello / Good afternoon</span>
+    </div>
+    <div class="phrase" data-search="good morning">
+      <span class="jp">おはようございます</span>
+      <span class="romaji">o-ha-yō go-zai-MAS</span>
+      <span class="en">Good morning</span>
+    </div>
+    <div class="phrase" data-search="good evening night">
+      <span class="jp">こんばんは</span>
+      <span class="romaji">kom-ban-WA</span>
+      <span class="en">Good evening</span>
+    </div>
+    <div class="phrase" data-search="please help">
+      <span class="jp">お願いします</span>
+      <span class="romaji">o-ne-GAI shi-mas</span>
+      <span class="en">Please</span>
+      <span class="context">✨ Add after anything to make it a polite request</span>
+    </div>
+    <div class="phrase" data-search="yes">
+      <span class="jp">はい</span>
+      <span class="romaji">HAI</span>
+      <span class="en">Yes</span>
+    </div>
+    <div class="phrase" data-search="no">
+      <span class="jp">いいえ</span>
+      <span class="romaji">ii-EH</span>
+      <span class="en">No</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🍜 Ordering Food</h3>
+    <div class="phrase" data-search="menu please">
+      <span class="jp">メニューをお願いします</span>
+      <span class="romaji">me-NYOO o o-ne-gai shi-mas</span>
+      <span class="en">Menu, please</span>
+    </div>
+    <div class="phrase" data-search="this one please point order">
+      <span class="jp">これをお願いします</span>
+      <span class="romaji">KO-re o o-ne-gai shi-mas</span>
+      <span class="en">This one, please</span>
+      <span class="context">👆 Point at menu/display + say this. Works everywhere!</span>
+    </div>
+    <div class="phrase" data-search="recommend recommendation what good">
+      <span class="jp">おすすめは何ですか？</span>
+      <span class="romaji">o-su-su-ME wa NAN des-ka?</span>
+      <span class="en">What do you recommend?</span>
+    </div>
+    <div class="phrase" data-search="check bill please pay">
+      <span class="jp">お会計お願いします</span>
+      <span class="romaji">o-KAI-kei o-ne-gai shi-mas</span>
+      <span class="en">Check, please</span>
+      <span class="context">💰 Say at your seat — don't wave for the waiter</span>
+    </div>
+    <div class="phrase" data-search="delicious yummy good food">
+      <span class="jp">おいしい！</span>
+      <span class="romaji">oi-SHII!</span>
+      <span class="en">Delicious!</span>
+      <span class="context">😋 Chefs LOVE hearing this. Say it genuinely!</span>
+    </div>
+    <div class="phrase" data-search="meal begin eat itadakimasu before eating">
+      <span class="jp">いただきます</span>
+      <span class="romaji">i-ta-da-ki-MAS</span>
+      <span class="en">Let's eat! (before a meal)</span>
+      <span class="context">🍽️ Say with hands together before eating — locals appreciate it</span>
+    </div>
+    <div class="phrase" data-search="meal end done feast gochisousama after eating">
+      <span class="jp">ごちそうさまでした</span>
+      <span class="romaji">go-chi-sō-sa-ma DESH-ta</span>
+      <span class="en">That was a feast! (after a meal)</span>
+      <span class="context">🙏 Say when leaving a restaurant — shows gratitude to the chef</span>
+    </div>
+    <div class="phrase" data-search="two people party table seating">
+      <span class="jp">二人です / 四人です</span>
+      <span class="romaji">fu-ta-RI des / yo-NIN des</span>
+      <span class="en">Two people / Four people</span>
+      <span class="context">🪑 What you'll say at every restaurant entrance</span>
+    </div>
+    <div class="phrase" data-search="allergy allergies">
+      <span class="jp">アレルギーがあります</span>
+      <span class="romaji">a-re-ru-GII ga a-ri-mas</span>
+      <span class="en">I have an allergy</span>
+    </div>
+    <div class="phrase" data-search="water please">
+      <span class="jp">お水お願いします</span>
+      <span class="romaji">o-MI-zu o-ne-gai shi-mas</span>
+      <span class="en">Water, please</span>
+      <span class="context">💧 Water is usually free — they'll bring it automatically at sit-down places</span>
+    </div>
+    <div class="phrase" data-search="no bag bag please eco">
+      <span class="jp">袋はいりません</span>
+      <span class="romaji">fu-ku-RO wa i-ri-ma-SEN</span>
+      <span class="en">No bag, please</span>
+      <span class="context">🛍️ Bags cost ¥3-5 at konbini. Say this to decline</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🚃 Getting Around</h3>
+    <div class="phrase" data-search="where is location directions">
+      <span class="jp">＿＿はどこですか？</span>
+      <span class="romaji">__ wa DOKO des-ka?</span>
+      <span class="en">Where is __?</span>
+      <span class="context">📍 Insert place name: "Shinjuku-eki wa doko desu ka?"</span>
+    </div>
+    <div class="phrase" data-search="station train">
+      <span class="jp">駅</span>
+      <span class="romaji">EKI</span>
+      <span class="en">Station</span>
+      <span class="context">🚉 Tokyo-EKI = Tokyo Station, Kyoto-EKI = Kyoto Station</span>
+    </div>
+    <div class="phrase" data-search="how much cost price">
+      <span class="jp">いくらですか？</span>
+      <span class="romaji">i-KU-ra des-ka?</span>
+      <span class="en">How much is it?</span>
+    </div>
+    <div class="phrase" data-search="toilet bathroom restroom washroom">
+      <span class="jp">トイレはどこですか？</span>
+      <span class="romaji">TOI-re wa DOKO des-ka?</span>
+      <span class="en">Where is the toilet?</span>
+      <span class="context">🚻 "Toire" — Japanese adopted the English word. Easy!</span>
+    </div>
+    <div class="phrase" data-search="take photo picture camera">
+      <span class="jp">写真を撮ってもらえますか？</span>
+      <span class="romaji">SHA-shin o TOT-te mo-rae-MAS-ka?</span>
+      <span class="en">Could you take our photo?</span>
+      <span class="context">📸 Hand over camera + say this + bow slightly. 100% success rate</span>
+    </div>
+    <div class="phrase" data-search="english speak do you">
+      <span class="jp">英語を話せますか？</span>
+      <span class="romaji">EI-go o ha-na-se-MAS-ka?</span>
+      <span class="en">Do you speak English?</span>
+    </div>
+    <div class="phrase" data-search="understand dont understand japanese">
+      <span class="jp">日本語がわかりません</span>
+      <span class="romaji">ni-HON-go ga wa-ka-ri-ma-SEN</span>
+      <span class="en">I don't understand Japanese</span>
+    </div>
+    <div class="phrase" data-search="here this place taxi">
+      <span class="jp">ここに行ってください</span>
+      <span class="romaji">KO-ko ni IT-te ku-da-SAI</span>
+      <span class="en">Please go here</span>
+      <span class="context">🚕 Show address on phone + say this to taxi driver</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🛍️ Shopping</h3>
+    <div class="phrase" data-search="tax free duty exempt">
+      <span class="jp">免税できますか？</span>
+      <span class="romaji">MEN-zei de-ki-MAS-ka?</span>
+      <span class="en">Can I get tax-free?</span>
+      <span class="context">🧾 Over ¥5,000 at one store = tax free. Bring passport!</span>
+    </div>
+    <div class="phrase" data-search="card credit pay">
+      <span class="jp">カードで払えますか？</span>
+      <span class="romaji">KAA-do de ha-rae-MAS-ka?</span>
+      <span class="en">Can I pay by card?</span>
+      <span class="context">💳 Many small shops are cash-only. Always carry yen!</span>
+    </div>
+    <div class="phrase" data-search="try on fitting room clothes">
+      <span class="jp">試着できますか？</span>
+      <span class="romaji">shi-CHAKU de-ki-MAS-ka?</span>
+      <span class="en">Can I try this on?</span>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="sakura">
+  <div class="card">
+    <h3>🌸 Cherry Blossom Forecast 2026</h3>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">Source: Japan Weather Association (8th forecast, Mar 12, 2026)</p>
+
+    <div style="display:flex;gap:12px;margin-bottom:16px;">
+      <div style="flex:1;padding:12px;background:var(--accent-bg);border-radius:10px;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);">TOKYO</div>
+        <div style="font-size:0.85rem;font-weight:600;">First bloom: Mar 19</div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--accent);">Full bloom: Mar 27</div>
+      </div>
+      <div style="flex:1;padding:12px;background:var(--accent-bg);border-radius:10px;text-align:center;">
+        <div style="font-size:0.75rem;color:var(--muted);">KYOTO</div>
+        <div style="font-size:0.85rem;font-weight:600;">First bloom: Mar 23</div>
+        <div style="font-size:1.1rem;font-weight:700;color:var(--accent);">Full bloom: ~Mar 30</div>
+      </div>
+    </div>
+
+    <div style="padding:12px;background:var(--accent-bg);border-radius:10px;margin-bottom:16px;">
+      <div style="font-size:0.85rem;font-weight:600;">🎯 What this means for your trip:</div>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">
+        <strong>You're arriving at peak bloom in Tokyo</strong> (Mar 28). Petals everywhere. 
+        In Kyoto (Mar 31–Apr 3), you'll hit full bloom to early petal fall — arguably the most beautiful stage, 
+        with pink "snowstorms" when the wind blows. By your Tokyo return (Apr 3–4), 
+        late-stage petals will be carpeting rivers and paths. <strong>Your timing is near-perfect.</strong> 🌸
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📍 Best Sakura Spots On Your Route</h3>
+
+    <div class="sakura-timeline">
+      <div class="sakura-day">
+        <h4>Tokyo (Mar 28–31) — Peak Bloom</h4>
+        <p><strong>Chidorigafuchi</strong> — Rowboats under cherry trees along the Imperial Palace moat. Arrive before 10 AM. Evening illumination until 10 PM.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Ueno Park</h4>
+        <p>1,000+ cherry trees. Classic hanami atmosphere — locals picnicking under the blossoms. Best in afternoons.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Meguro River</h4>
+        <p>800+ trees lining both banks. Walk from Naka-Meguro station. Stunning at night with lanterns reflected in the water.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Shinjuku Gyoen</h4>
+        <p>¥500 entry. Multiple cherry varieties means extended bloom. No alcohol allowed — peaceful family-friendly vibe.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Kyoto (Mar 31–Apr 3) — Full Bloom → Petal Fall</h4>
+        <p><strong>Philosopher's Path</strong> — 2km canal-side walk under a tunnel of cherry trees. Early morning for no crowds.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Maruyama Park</h4>
+        <p>Kyoto's most famous weeping cherry tree, lit up at night. The epicenter of Kyoto hanami.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Arashiyama</h4>
+        <p>You're going here anyway! Cherry blossoms along the river + bamboo grove. Arrive by 8 AM to beat crowds.</p>
+      </div>
+      <div class="sakura-day">
+        <h4>Kiyomizu-dera</h4>
+        <p>1,000+ cherry trees around the famous temple. Evening illumination with sakura + city views is magical.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="gems">
+  <div class="card">
+    <h3>🏨 Karaksa Hotel Tokyo Station <span class="badge badge-yellow">Mar 28–31</span></h3>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Nihonbashi / Yaesu area — old merchant district, now a foodie paradise</p>
+
+    <div class="hotel-spot">
+      <span class="type">🍜 Ramen</span>
+      <h4>Rokurinsha (六厘舎)</h4>
+      <p>Inside Tokyo Station Ramen Street (B1). Famous tsukemen (dipping ramen). Line moves fast — worth the 15 min wait. Get the "extra-thick" noodles.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🍣 Sushi</span>
+      <h4>Tsukiji Sushisay (築地寿司清)</h4>
+      <p>Tokyo Station Gransta. No-line alternative to Tsukiji market sushi. Excellent quality, reasonable prices. Counter seats let kids watch the chef.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">☕ Café</span>
+      <h4>Nihonbashi Takashimaya Dept Store B1</h4>
+      <p>The depachika (basement food hall) has incredible pastries, bento boxes, and free samples. Perfect for picking up picnic food for hanami.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🌙 Late Night</span>
+      <h4>Tokyo Ramen Street (東京ラーメンストリート)</h4>
+      <p>8 top ramen shops in one corridor. Open until 11 PM. Post-exploration fuel. Each shop has a different style — miso, tonkotsu, shoyu.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏨 Mimaru Suites Kyoto Shijo <span class="badge badge-pink">Mar 31–Apr 3</span></h3>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Shijo-Kawaramachi — Kyoto's downtown. Nishiki Market is 2 blocks north.</p>
+
+    <div class="hotel-spot">
+      <span class="type">🍢 Street Food</span>
+      <h4>Nishiki Market (錦市場)</h4>
+      <p>"Kyoto's Kitchen" — 5 blocks of food stalls. Try: tamago (sweet egg) on a stick, mochi, fresh tofu, matcha everything. Go hungry at 10 AM.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🍶 Izakaya</span>
+      <h4>Pontocho Alley (先斗町)</h4>
+      <p>Narrow lantern-lit alley along the river. Dozens of tiny restaurants. Look for ones with English menus outside. River-side seating in spring!</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🍵 Matcha</span>
+      <h4>Tsujiri (辻利) Shijo Main Store</h4>
+      <p>Japan's oldest matcha brand (since 1860). 5 min walk. Get the matcha parfait — layers of matcha ice cream, jelly, mochi, and red beans.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🥘 Dinner</span>
+      <h4>Gogyo (五行)</h4>
+      <p>Their kogashi (burnt) miso ramen is legendary — the broth is intentionally charred for a smoky, complex flavor. Reservations not needed, but go before 7 PM.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏨 Hotel Keihan Tsukiji Ginza Grande <span class="badge badge-blue">Apr 3–4</span></h3>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:8px;">Tsukiji / Ginza — seafood heaven meets upscale shopping</p>
+
+    <div class="hotel-spot">
+      <span class="type">🐟 Breakfast</span>
+      <h4>Tsukiji Outer Market (築地場外市場)</h4>
+      <p>Open from 5 AM. Best last-morning-in-Japan experience. Fresh sashimi, tamagoyaki, grilled seafood on sticks. Most stalls are walk-up — no reservations.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🍰 Dessert</span>
+      <h4>Ginza Kimuraya (銀座木村屋)</h4>
+      <p>Japan's original anpan (sweet red bean bread) since 1874. 10 min walk. A perfect snack while exploring Ginza. Try the sakura anpan in spring!</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🏬 Experience</span>
+      <h4>Ginza Six B2 Food Hall</h4>
+      <p>High-end depachika. Beautiful wagashi (traditional sweets) perfect for omiyage (gifts to bring home). The art installations change seasonally.</p>
+    </div>
+    <div class="hotel-spot">
+      <span class="type">🍣 Splurge</span>
+      <h4>Standing Sushi Bars on Tsukiji Side Streets</h4>
+      <p>Tachigui (standing) sushi — ultra-fresh, no fuss, cheaper than sit-down. Perfect quick lunch. Look for the ones with hand-written menus and locals at the counter.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="tips">
+  <div class="card">
+    <h3>💡 Practical Tips</h3>
+    <div class="tip-grid">
+      <div class="tip-item">
+        <div class="icon">💳</div>
+        <h4>IC Card (Suica)</h4>
+        <p><strong>iPhone:</strong> Open Wallet → "+" → Transit → Suica → add ¥1,000+. Tap phone at any gate.<br><strong>Android:</strong> Same via Google Pay. Works on ALL trains, buses, konbini, and vending machines. Load ¥5,000 each to start.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🚫</div>
+        <h4>No Tipping!</h4>
+        <p>Never tip. Anywhere. Not restaurants, not taxis, not hotels. It can actually be seen as rude. The price is the price.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🗑️</div>
+        <h4>Carry Your Trash</h4>
+        <p>Public trash cans are rare. Carry a small bag for wrappers. You'll find bins at konbini and train stations. The streets are spotless — help keep them that way.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🏪</div>
+        <h4>Konbini = Life</h4>
+        <p><strong>7-Eleven:</strong> ATMs accept foreign cards (¥30K max), great onigiri. <strong>Lawson:</strong> Best fried chicken (karaage-kun). <strong>FamilyMart:</strong> Best sandwiches. All have clean restrooms.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🍙</div>
+        <h4>Onigiri Technique</h4>
+        <p>Pull tab 1 (top center) DOWN. Then pull sides 2 and 3 apart. Nori wraps perfectly around the rice. Practice on your first one — you'll be a pro by day 2.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🚃</div>
+        <h4>Train Etiquette</h4>
+        <p>No phone calls. Silence your phone (マナーモード). Don't eat on local trains (Shinkansen is OK). Stand on the LEFT side of escalators (Tokyo). Queue at platform markers.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🚕</div>
+        <h4>Taxi Lights</h4>
+        <p><strong>🔴 Red = Available.</strong> 🟢 Green = Occupied. Doors open/close automatically — don't touch! Show your destination on your phone screen.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">👟</div>
+        <h4>Shoes Off</h4>
+        <p>Temples, ryokan, some restaurants — look for a step up or a shelf with shoes. Slip-on shoes are your best friend. Wear clean socks!</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">💴</div>
+        <h4>Cash is King</h4>
+        <p>Many restaurants and small shops are cash-only. Carry ¥10,000-20,000 on you. 7-Eleven ATMs are your best friend for withdrawals (English menu available).</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🧾</div>
+        <h4>Tax-Free Shopping</h4>
+        <p>Spend ¥5,000+ at one store → show passport → save 10% tax. Works at department stores, Don Quijote, electronics shops. Items must leave Japan unused.</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🔌</div>
+        <h4>Power</h4>
+        <p>Japan uses Type A plugs (same as US/Canada). Voltage is 100V (vs 120V). Your chargers will work fine. No adapter needed! 🇨🇦</p>
+      </div>
+      <div class="tip-item">
+        <div class="icon">🚰</div>
+        <h4>Water</h4>
+        <p>Tap water is safe to drink everywhere. Save money — refill your bottles. Vending machines every 50 meters have cold and HOT drinks (¥100-160).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="emergency">
+  <div class="emergency-card">
+    <h3>🚨 Police</h3>
+    <div class="num">110</div>
+    <p>For crime, accidents, emergencies. English support available.</p>
+  </div>
+
+  <div class="emergency-card" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);">
+    <h3>🚑 Ambulance / Fire</h3>
+    <div class="num">119</div>
+    <p>Free ambulance service. Say "Kyuukyuu desu" (emergency) for ambulance.</p>
+  </div>
+
+  <div class="card">
+    <h3>🏥 Additional Numbers</h3>
+    <div class="phrase">
+      <span class="jp">Japan Helpline (24/7 English)</span>
+      <span class="romaji" style="color:var(--text);font-style:normal;font-weight:600;">0570-000-911</span>
+      <span class="en">Multilingual help for any issue — medical, legal, general</span>
+    </div>
+    <div class="phrase">
+      <span class="jp">AMDA Medical Info (English)</span>
+      <span class="romaji" style="color:var(--text);font-style:normal;font-weight:600;">03-6233-9266</span>
+      <span class="en">Help finding English-speaking doctors/hospitals</span>
+    </div>
+    <div class="phrase">
+      <span class="jp">🇺🇸 US Embassy Tokyo</span>
+      <span class="romaji" style="color:var(--text);font-style:normal;font-weight:600;">03-3224-5000</span>
+      <span class="en">1-10-5 Akasaka, Minato-ku, Tokyo</span>
+    </div>
+    <div class="phrase">
+      <span class="jp">🇨🇦 Canadian Embassy Tokyo</span>
+      <span class="romaji" style="color:var(--text);font-style:normal;font-weight:600;">03-5412-6200</span>
+      <span class="en">7-3-38 Akasaka, Minato-ku, Tokyo</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🏨 Hotel Addresses (Show to Taxi Drivers)</h3>
+  </div>
+
+  <div class="address-card">
+    <h4>Mar 28–31 — Karaksa Hotel Tokyo Station</h4>
+    <div class="jp-address">〒103-0028 東京都中央区八重洲1丁目1-7<br>からくさホテル TOKYO STATION</div>
+    <div class="en-address">1-1-7 Yaesu, Chuo-ku, Tokyo 103-0028</div>
+    <div class="dates">📞 03-5299-5540</div>
+  </div>
+
+  <div class="address-card">
+    <h4>Mar 31–Apr 3 — Mimaru Suites Kyoto Shijo</h4>
+    <div class="jp-address">〒600-8004 京都府京都市下京区四条通<br>ミマル スイーツ 京都四条</div>
+    <div class="en-address">Shijo-dori, Shimogyo-ku, Kyoto 600-8004</div>
+    <div class="dates">📞 075-585-5761</div>
+  </div>
+
+  <div class="address-card">
+    <h4>Apr 3–4 — Hotel Keihan Tsukiji Ginza Grande</h4>
+    <div class="jp-address">〒104-0045 東京都中央区築地3丁目5-12<br>ホテル京阪 築地銀座グランデ</div>
+    <div class="en-address">3-5-12 Tsukiji, Chuo-ku, Tokyo 104-0045</div>
+    <div class="dates">📞 03-3543-5011</div>
+  </div>
+
+  <div class="card">
+    <h3>📱 Useful Phrases for Emergencies</h3>
+    <div class="phrase" data-search="help emergency">
+      <span class="jp">助けてください！</span>
+      <span class="romaji">ta-su-ke-te ku-da-SAI!</span>
+      <span class="en">Help me, please!</span>
+    </div>
+    <div class="phrase" data-search="hospital doctor sick">
+      <span class="jp">病院に連れて行ってください</span>
+      <span class="romaji">byō-IN ni tsu-re-te IT-te ku-da-SAI</span>
+      <span class="en">Please take me to the hospital</span>
+    </div>
+    <div class="phrase" data-search="lost way">
+      <span class="jp">迷いました</span>
+      <span class="romaji">ma-YOI-ma-shi-ta</span>
+      <span class="en">I'm lost</span>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:24px 16px;color:var(--muted);font-size:0.75rem;">
+  Made with 🤖 by Lloyd · Mar 2026<br>
+  いってらっしゃい！(Have a safe trip!)
+</div>
+
+<script>
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+function filterPhrases(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#phrases .phrase').forEach(p => {
+    const text = (p.textContent + ' ' + (p.dataset.search || '')).toLowerCase();
+    p.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+  });
+}
+</script>
+
+</body>
+</html>
